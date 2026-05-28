@@ -119,10 +119,9 @@ export class AsynqClient {
       }
 
       // Queue
-      if (opts?.group) {
-        const qname = opts.queue || "";
-        base.validateQueueName(qname);
-        res.queue = qname;
+      if (opts?.queue) {
+        base.validateQueueName(opts.queue);
+        res.queue = opts.queue;
       }
 
       // task id
